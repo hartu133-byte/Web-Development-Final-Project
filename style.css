@@ -1,0 +1,319 @@
+/* Set the page's background, default text color, font, and alignment. */
+body {
+    background-color: red;
+    color: black;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Keep headings, paragraphs, and buttons readable on the red page. */
+h1,
+p,
+button {
+    color: black;
+}
+
+/* Make paragraphs larger and bold for readability. */
+p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Give the page title a large, heavy appearance. */
+h1 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* Style the link that opens the combat-video search. */
+.combat-button {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 20px;
+    border: 1px solid black;
+    background-color: grey;
+    color: black;
+    text-decoration: none;
+}
+
+/* Change the video link's colors while it is hovered. */
+.combat-button:hover {
+    background-color: black;
+    color: grey;
+}
+
+/* Center and wrap the row of flip cards when space is limited. */
+.flip-card-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    
+}
+
+/* Set each card's size and 3D viewing perspective. */
+.flip-card {
+    position: relative;
+    width: 360px;
+    max-width: calc(100% - 48px);
+    aspect-ratio: 3 / 4;
+    margin: 24px auto;
+    perspective: 1000px;
+    transition: transform 0.25s ease;
+}
+
+/* Enlarge a card on hover. */
+.flip-card:hover {
+    z-index: 2;
+    transform: scale(2);
+}
+
+/* Slightly shrink a card after it has been flipped. */
+.flip-card.is-flipped {
+    transform: scale(0.9);
+}
+
+.flip-card-row .flip-card {
+    margin: 24px 0;
+}
+
+/* Use a wide shape for the second card. */
+.flip-card-row .flip-card:nth-child(2) {
+    aspect-ratio: 16 / 9;
+}
+
+/* Preserve the 3D space and animate the card's rotation. */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+/* Rotate the card to show its back when JavaScript adds this class. */
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Position both faces in the same space and hide their backs when turned away. */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border: none;
+}
+
+/* Make card images fill their card faces. */
+.flip-card-front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Keep the individual card images fully visible. */
+.flip-card-row .flip-card:nth-child(1) .flip-card-front img {
+    object-fit: contain;
+}
+
+.flip-card-row .flip-card:nth-child(2) .flip-card-front img {
+    object-fit: contain;
+}
+
+.flip-card-row .flip-card:nth-child(3) .flip-card-front img {
+    object-fit: contain;
+}
+
+/* Style the text shown on each card's reverse side. */
+.flip-card-back {
+    box-sizing: border-box;
+    padding: 20px;
+    overflow: auto;
+    background-color: grey;
+    color: black;
+    text-align: left;
+    transform: rotateY(180deg);
+    font-size: 26px;
+    font-weight: bold;
+    font-family:  Trajan, serif;
+}
+
+.flip-card-back p {
+    font-size: 26px;
+}
+
+/* Allow the wide game table to scroll horizontally on smaller screens. */
+.table-container {
+    overflow-x: auto;
+    margin: 24px;
+}
+
+/* Lay out the vote form and its results panel. */
+.vote-section {
+    box-sizing: border-box;
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 20px;
+    background-color: grey;
+    text-align: left;
+}
+
+/* Center the vote panel's heading and instructions. */
+.vote-section h2,
+.vote-section > p {
+    text-align: center;
+}
+
+/* Align the game input and submit button in a flexible row. */
+.vote-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Emphasize the input label. */
+.vote-form label {
+    font-weight: bold;
+}
+
+/* Give the game-title input a clear, usable size. */
+.vote-form input {
+    box-sizing: border-box;
+    min-width: 250px;
+    max-width: 100%;
+    padding: 10px;
+}
+
+/* Style the vote submission button. */
+.vote-form button {
+    padding: 10px 18px;
+    border: 1px solid black;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+}
+
+/* Darken the submit button on hover. */
+.vote-form button:hover {
+    background-color: black;
+}
+
+/* Stack one chart row per game. */
+.vote-chart {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Align each game title, bar, and vote count. */
+.vote-chart-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 250px) minmax(80px, 1fr) 90px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Keep long game titles from overflowing their chart column. */
+.vote-chart-label {
+    overflow-wrap: anywhere;
+}
+
+/* Draw the background track behind each vote bar. */
+.vote-chart-track {
+    height: 18px;
+    overflow: hidden;
+    border: 1px solid black;
+    background-color: white;
+}
+
+/* Show each game's share of the votes. */
+.vote-chart-bar {
+    width: 0;
+    height: 100%;
+    background-color: #333;
+    transition: width 0.25s ease;
+}
+
+/* Align the numeric vote totals. */
+.vote-chart-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reflow chart labels and bars for narrow screens. */
+@media (max-width: 600px) {
+    .vote-chart-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px;
+    }
+
+    .vote-chart-track {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Set the table width, column layout, borders, and gray background. */
+table {
+    width: 100%;
+    min-width: 1440px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background-color: grey;
+}
+
+
+/* Give every table cell consistent borders and spacing. */
+td,
+th {
+    height: 120px;
+    border: 1px solid black;
+    padding: 6px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+/* Make row headings smaller and bold. */
+th {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Set the first row's game-title text size. */
+tr:first-child td {
+    font-size: 14px;
+}
+
+/* Set the third row's text size. */
+tr:nth-child(3) td {
+    font-size: 14px;
+}
+
+/* Show a focus indicator when a table cell is focused. */
+td:focus {
+    outline: 2px solid black;
+    outline-offset: -3px;
+}
+
+/* Keep character images within their table cells. */
+td img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Animate the character-picture row's hover zoom. */
+tr:nth-child(3) img {
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+/* Enlarge a character picture while it is hovered. */
+tr:nth-child(3) img:hover {
+    z-index: 1;
+    transform: scale(5);
+}
